@@ -74,6 +74,6 @@ chei `localStorage` proprii cu prefixul `generator-frecvente.`, migrate automat 
 - Numărul de versiune a fost ridicat în titlu, antet și subsol (v2.0 → v2.0.1 → v2.0.2). Versiunea mai nouă rămâne [FrequencyLaboratory](https://chiuta.github.io/FrequencyLaboratory/).
 
 ## Licență
-MIT, conform antetului din `index.html`; vezi `LICENSE`.
+Apache-2.0, conform antetului din `index.html`; vezi `LICENSE`.
 
 Audit: 2026-10-10

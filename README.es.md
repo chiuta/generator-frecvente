@@ -67,6 +67,6 @@ claves `localStorage` propias con el prefijo `generator-frecvente.`, migradas au
 - El número de versión se actualizó en el título, la cabecera y el pie de página (v2.0 → v2.0.1 → v2.0.2). La versión más reciente sigue siendo [FrequencyLaboratory](https://chiuta.github.io/FrequencyLaboratory/).
 
 ## Licencia
-MIT, según la cabecera de `index.html`; véase `LICENSE`.
+Apache-2.0, según la cabecera de `index.html`; véase `LICENSE`.
 
 Auditoría: 2026-10-10

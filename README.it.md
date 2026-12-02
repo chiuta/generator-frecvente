@@ -67,6 +67,6 @@ chiavi `localStorage` proprie con il prefisso `generator-frecvente.`, migrate au
 - Il numero di versione è stato aggiornato nel titolo, nell'intestazione e nel piè di pagina (v2.0 → v2.0.1 → v2.0.2). La versione più recente resta [FrequencyLaboratory](https://chiuta.github.io/FrequencyLaboratory/).
 
 ## Licenza
-MIT, secondo l'intestazione di `index.html`; vedi `LICENSE`.
+Apache-2.0, secondo l'intestazione di `index.html`; vedi `LICENSE`.
 
 Audit: 2026-10-10

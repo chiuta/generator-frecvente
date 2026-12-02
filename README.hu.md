@@ -67,6 +67,6 @@ saját `localStorage` kulcsok `generator-frecvente.` előtaggal, a régi `lab_fr
 - A verziószám megemelkedett a címben, a fejlécben és a láblécben (v2.0 → v2.0.1 → v2.0.2). Az újabb verzió továbbra is a [FrequencyLaboratory](https://chiuta.github.io/FrequencyLaboratory/).
 
 ## Licenc
-MIT, az `index.html` fejléce szerint; lásd: `LICENSE`.
+Apache-2.0, az `index.html` fejléce szerint; lásd: `LICENSE`.
 
 Audit: 2026-10-10
