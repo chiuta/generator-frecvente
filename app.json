@@ -25,8 +25,8 @@
     "generator-frecvente.theme",
     "generator-frecvente.tutorial_seen"
   ],
-  "sizeBytes": 1731121,
-  "sha256": "76d17c5058de3b6e32ba922ac9e27da17ded49bced05d0ac145ded0198f4f654",
+  "sizeBytes": 1733087,
+  "sha256": "3d6efb215b96f0bf581e332b7e94899e2a3e95845975d2767dd7d5b2506c6161",
   "csp": {
     "present": true,
     "directives": {
@@ -39,7 +39,7 @@
       "base-uri": "'self'",
       "form-action": "'self'",
       "worker-src": "'self' blob:",
-      "script-src": "'self' blob: sha256×14",
+      "script-src": "'self' blob: sha256×15",
       "connect-src": "'self'",
       "manifest-src": "'self'",
       "upgrade-insecure-requests": "''"
