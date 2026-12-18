@@ -25,8 +25,8 @@
     "generator-frecvente.theme",
     "generator-frecvente.tutorial_seen"
   ],
-  "sizeBytes": 1731529,
-  "sha256": "8d40fc73ea2cdeb7c424392ab8e316ac233b98ac967a018d27f0f7f5199534e4",
+  "sizeBytes": 1762647,
+  "sha256": "5cbf0e37494f590e33ae02c6859d6ea45344668a0fe24417cb7be33ce494447d",
   "csp": {
     "present": true,
     "directives": {
@@ -74,6 +74,7 @@
       "share",
       "ux",
       "label",
+      "quality",
       "bundle",
       "qr",
       "p2p",
@@ -94,6 +95,7 @@
       "share",
       "ux",
       "label",
+      "quality",
       "bundle",
       "qr",
       "p2p",
@@ -108,5 +110,16 @@
       "rule": "i18n-parity",
       "reason": "Dicționarul T are drept cheie textul-sursă român: pentru «ro» nu există intrări (cheia este deja textul românesc); celelalte 7 limbi sunt complete."
     }
-  ]
+  ],
+  "quality": {
+    "scores": {
+      "perf": 40,
+      "a11y": 100,
+      "bp": 100,
+      "seo": 100
+    },
+    "date": "2026-12-18",
+    "tool": "Lighthouse 12.8.2",
+    "note": "emulare mobil, rețea 4G încetinită, server local fără compresie"
+  }
 }
