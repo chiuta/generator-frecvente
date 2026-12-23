@@ -25,8 +25,8 @@
     "generator-frecvente.theme",
     "generator-frecvente.tutorial_seen"
   ],
-  "sizeBytes": 1768014,
-  "sha256": "b4ff3523b49d7b1144fb62b66a4006ec162e1a0327a0915e241831e665929a5b",
+  "sizeBytes": 1773015,
+  "sha256": "601b33f1df60ebdc6f1c720b2d9eb9ca7dcfbea26ccc47a4504e05416dcb1584",
   "csp": {
     "present": true,
     "directives": {
