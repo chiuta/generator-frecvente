@@ -9,6 +9,13 @@ const {chromium} = require('playwright');
 const here = path.dirname(fileURLToPath(import.meta.url));
 const FILE = 'file://' + path.resolve(here, '..', 'index.html');
 const SLUG = 'generator-frecvente';
+// origine https fictivă servită din depozit (rute Playwright): pe file:// Chromium headless pierde uneori localStorage la reîncărcare
+const ORIGIN = 'https://gen.test/';
+const serve = (r) => {
+  const f = path.resolve(here, '..', '.' + decodeURIComponent(new URL(r.request().url()).pathname));
+  const type = {'.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.webmanifest': 'application/manifest+json', '.json': 'application/json', '.png': 'image/png', '.svg': 'image/svg+xml'}[path.extname(f)];
+  return type && fs.existsSync(f) ? r.fulfill({body: fs.readFileSync(f), contentType: type}) : r.fulfill({status: 404, body: ''});
+};
 let ok = 0, bad = 0;
 function t(name, cond, extra) { if (cond) { ok++; console.log('  ok  ' + name); } else { bad++; console.log('  FAIL ' + name + (extra !== undefined ? ' :: ' + JSON.stringify(extra) : '')); } }
 const b = await chromium.launch({executablePath: process.env.CHROMIUM_PATH || undefined, args: ['--no-sandbox', '--autoplay-policy=no-user-gesture-required']});
@@ -16,10 +23,11 @@ async function open(opts = {}) {
   const ctx = await b.newContext({viewport: {width: 1280, height: 900}, serviceWorkers: 'block', bypassCSP: !!opts.axe});
   await ctx.addInitScript((o) => { try { localStorage.setItem(o.slug + '.tutorial_seen', '1'); localStorage.setItem(o.slug + '.onboarded_v1', '1'); if (o.lang) localStorage.setItem(o.slug + '.lang', o.lang); if (o.ack) sessionStorage.setItem(o.slug + '.hpack', '1'); } catch (e) {} }, {slug: SLUG, lang: opts.lang, ack: opts.ack});
   let net = 0; await ctx.route(/^https?:/, (r) => { net++; r.abort(); });
+  if (opts.served) await ctx.route(ORIGIN + '**', serve);
   const p = await ctx.newPage(); const errs = [];
   p.on('pageerror', (e) => errs.push(e.message));
   p.on('console', (m) => { if (/Content Security|Refused/i.test(m.text())) errs.push('csp ' + m.text().slice(0, 140)); });
-  await p.goto(FILE); await p.waitForTimeout(1500);
+  await p.goto(opts.served ? ORIGIN + 'index.html' : FILE); await p.waitForTimeout(1500);
   return {ctx, p, errs, net: () => net};
 }
 const peak = (p, ms = 400) => p.evaluate(async (ms) => {
@@ -61,7 +69,7 @@ console.log('Avertizare la pornire, înainte de primul sunet');
 
 console.log('Limită configurabilă și persistență');
 {
-  const {ctx, p, errs} = await open({ack: true});
+  const {ctx, p, errs} = await open({ack: true, served: true});
   t('cu confirmare în sesiune, dialogul nu se deschide', await p.evaluate(() => !document.getElementById('hpGate') || !document.getElementById('hpGate').open));
   await loud(p); await p.waitForTimeout(300);
   await p.click('#hpPill');
