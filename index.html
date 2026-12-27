@@ -8330,7 +8330,7 @@ dialog.fff-p2p .fff-p2p-warn{background:#3b2f0e;color:#ffe9b0;border-color:#d9a4
 </style>
 
 
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:; script-src 'self' blob: 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-2NeMjs9JZpQV5vypSp7x+Th0eYm2iaYrdV3HlO8RCDE=' 'sha256-MTZjqdVUjV1hsF+JhmCtgeDHYfAsTrG21UtziozQcuk=' 'sha256-2Y5yVCMG/aioOyRrwDCZClgJPkTw/2pEzhfTriTJXa8=' 'sha256-u5TJTFRD59OuNq8CP7YJyfLTnG9wrmQE7vsCWqnJN/w=' 'sha256-6phNDg7v2fB/ovgnCHWa84qsZrcyXq21JMj4Dvd4Irw=' 'sha256-yu0w/1Pj9qqiEFX6OL1Pa7rmHyp09zagGJr0q8z1Ya8=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-9PFiAiUefpCg+I+jbDfWfjtS8CNVRhmkF0/kl1fSpXs=' 'sha256-VAi9O9o5XoN0ikx/B4W+PRXCaLLP2GYv6A2FmieNdjU=' 'sha256-TD+i4/sDgkhuVxveWnX7q6U/N4tLUZX1dUEW0KsJvGE=' 'sha256-ZczMwDumxuQek3LTJYGXN0GHqqmKt/7/8EmQ2TY21nw=' 'sha256-r0YO5wQJOjGcpjSt+eCR7fY9a9UeeN3cs5WceyfQEdQ=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; connect-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data:; media-src 'self' blob: data:; object-src 'none'; base-uri 'self'; form-action 'self'; worker-src 'self' blob:; script-src 'self' blob: 'sha256-Xfi2lWpNsue3ofcSa6nKIqNj6Ud5N0Nl6+HJdsYSgNY=' 'sha256-QrjB1MbPYLmnffTbp57xa6SwKTdVSUGUyaLDtOnyJ+k=' 'sha256-2NeMjs9JZpQV5vypSp7x+Th0eYm2iaYrdV3HlO8RCDE=' 'sha256-MTZjqdVUjV1hsF+JhmCtgeDHYfAsTrG21UtziozQcuk=' 'sha256-2Y5yVCMG/aioOyRrwDCZClgJPkTw/2pEzhfTriTJXa8=' 'sha256-u5TJTFRD59OuNq8CP7YJyfLTnG9wrmQE7vsCWqnJN/w=' 'sha256-6phNDg7v2fB/ovgnCHWa84qsZrcyXq21JMj4Dvd4Irw=' 'sha256-yu0w/1Pj9qqiEFX6OL1Pa7rmHyp09zagGJr0q8z1Ya8=' 'sha256-YO40Pa9U54kBXfBS8s7ySLVhwIuT7JC9cMSApha5DIk=' 'sha256-9PFiAiUefpCg+I+jbDfWfjtS8CNVRhmkF0/kl1fSpXs=' 'sha256-VAi9O9o5XoN0ikx/B4W+PRXCaLLP2GYv6A2FmieNdjU=' 'sha256-OfP1uNjLUtR+uPRU7a1XNfuYGQTj3h8cllzaFmhq1SI=' 'sha256-ZczMwDumxuQek3LTJYGXN0GHqqmKt/7/8EmQ2TY21nw=' 'sha256-r0YO5wQJOjGcpjSt+eCR7fY9a9UeeN3cs5WceyfQEdQ=' 'sha256-oYISwcu9ke0o6TuUMNjPJxQw8w6LC6/kQwqsZ5NKdh0='; connect-src 'self'; manifest-src 'self'; upgrade-insecure-requests">
 <script id="hearing-guard">
 /* hearing-guard v1 · protecția auzului: avertizare cu confirmare înainte de primul sunet + limitator de volum (plafon) pe ieșirea AudioContext.
    Fără rețea, fără biblioteci. Toate AudioContext-urile create de pagină își redirecționează `destination` printr-un lanț: intrare → WaveShaper (taie la ±1) → Gain (plafon) → ieșirea reală.
@@ -12222,7 +12222,7 @@ let recProc = null, recBuffers = [[], []], isRecording = false, recStartTime = 0
 let micStream = null, micSource = null, micAnalyser = null, micData = null;
 let micEnabled = false, calibrationOffset = 94;
 let roomSweepActive = false, roomSweepData = [], roomSweepCancel = false;
-let sessionStages = [], sessionRunning = false, sessionAbort = false, sessionCurrentIdx = -1, sessionStartTime = 0, sessionTotalDur = 0;
+let sessionStages = [], sessionRunning = false, sessionAbort = false, sessionCurrentIdx = -1, sessionStartTime = 0, sessionTotalDur = 0, sessionRunId = 0;
 let sleepTimeoutHandle = null, sleepEndAt = 0;
 let running = false, startedAt = 0;
 
@@ -12445,6 +12445,12 @@ function stopSweep() { if (sweepRAF) { cancelAnimationFrame(sweepRAF); sweepRAF 
 
 function stopSound(opts) {
   opts = opts || {};
+  if (sessionRunning) sessionStop();
+  if (opts.panic && ctx && masterGain) {
+    masterGain.gain.cancelScheduledValues(ctx.currentTime);
+    masterGain.gain.setValueAtTime(0, ctx.currentTime);
+    if (oscB) { try { oscB.stop(); } catch(e){} oscB.disconnect(); oscB = null; }
+  }
   if (!running) return;
   const now = ctx.currentTime;
   let releaseTime;
@@ -12651,11 +12657,11 @@ function renderSessionList() {
     });
   });
 }
-function waitMillis(ms) {
+function waitMillis(ms, runId) {
   return new Promise(resolve => {
     const start = performance.now();
     const check = () => {
-      if (sessionAbort) { resolve(); return; }
+      if (sessionAbort || runId !== sessionRunId) { resolve(); return; }
       if (performance.now() - start >= ms) { resolve(); return; }
       setTimeout(check, 200);
     };
@@ -12666,6 +12672,7 @@ async function sessionRun() {
   if (sessionStages.length === 0) { gfNotify('Adaugă cel puțin o etapă.'); return; }
   ensureContext();
   sessionRunning = true; sessionAbort = false;
+  const runId = ++sessionRunId;
   sessionStartTime = performance.now();
   sessionTotalDur = sessionStages.reduce((s, st) => s + st.dur, 0);
   $('btnSessionStart').disabled = true; $('btnSessionStop').disabled = false;
@@ -12674,7 +12681,7 @@ async function sessionRun() {
   $('ledSession').classList.add('on-amber');
   if (!running) startSound();
   for (let i = 0; i < sessionStages.length; i++) {
-    if (sessionAbort) break;
+    if (sessionAbort || runId !== sessionRunId) break;
     sessionCurrentIdx = i;
     const st = sessionStages[i];
     renderSessionList();
@@ -12705,7 +12712,7 @@ async function sessionRun() {
       if (gainB) { gainB.disconnect(); gainB = null; }
       if (pannerB) { pannerB.disconnect(); pannerB = null; }
     }
-    if (state.binaural && !oscB) {
+    if (state.binaural && !oscB && running) {
       oscB = buildOsc(state.waveB, st.freq + st.beat);
       gainB = ctx.createGain(); gainB.gain.value = state.gainB;
       pannerB = ctx.createStereoPanner(); pannerB.pan.value = 1;
@@ -12731,9 +12738,9 @@ async function sessionRun() {
       $('beatRate').value = st.beat;
       $('lblBeatVal').textContent = st.beat.toFixed(2) + ' Hz';
     }
-    await waitMillis(st.dur * 1000);
+    await waitMillis(st.dur * 1000, runId);
   }
-  sessionStop();
+  if (runId === sessionRunId) sessionStop();
 }
 function sessionStop() {
   sessionAbort = true; sessionRunning = false; sessionCurrentIdx = -1;
