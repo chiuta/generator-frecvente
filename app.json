@@ -2,7 +2,7 @@
   "schema": 1,
   "slug": "generator-frecvente",
   "name": "Laborator de Frecvențe — Generator Audio Complet",
-  "version": "3.4.1",
+  "version": "3.4.2",
   "updated": "2026-12-27",
   "description": "Laborator de Frecvențe: generator audio în browser, cu tonuri pure, bătăi binaurale, zgomot, sweep, sesiuni și analizor de spectru. Offline, cu limită de volum.",
   "egress": [],
@@ -25,8 +25,8 @@
     "generator-frecvente.theme",
     "generator-frecvente.tutorial_seen"
   ],
-  "sizeBytes": 1774372,
-  "sha256": "c9facd009daeb5b090d17066d90bd22ca41edbc28c713ab7dcbbb11ecd8f9a83",
+  "sizeBytes": 1779970,
+  "sha256": "8e8a6bdff5b11e4c8e0e12b646404f69e42f04c665865fde36040e2eb3e863f4",
   "csp": {
     "present": true,
     "directives": {
@@ -84,7 +84,7 @@
     ]
   },
   "kit": {
-    "version": "1.8.4",
+    "version": "1.8.5",
     "modules": [
       "core",
       "store",
